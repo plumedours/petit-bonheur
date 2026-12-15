@@ -1,0 +1,51 @@
+# Dépendances et compilation
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Environnement : seul .env.example est versionné
+.env
+.env.*
+!.env.example
+
+# Supabase CLI (état et identifiants locaux)
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
+
+# Sauvegardes, exports et données personnelles
+backups/
+sauvegardes/
+exports/
+private/
+*.dump
+*.backup
+*.sql.gz
+*.zip
+*.7z
+
+# Clés et certificats
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Tests et temporaires
+coverage/
+playwright-report/
+test-results/
+blob-report/
+tmp/
+*.log
+*.tmp
+
+# Système et éditeur
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json

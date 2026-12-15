@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/nunito-sans';
+
+/*
+ * Design tokens. Les teintes « -fort » sont des versions assombries de la palette
+ * d'origine : la sauge #748c76 et le brun #8b7967 ne sont pas assez contrastés pour du texte.
+ */
+:root {
+  color-scheme: light;
+  --fond: #f8f3e9;
+  --surface: #fffcf6;
+  --texte: #4a3f32;
+  --texte-doux: #75634f;
+  --bordure: #e4d9c6;
+  --trait: #94866f;
+  --alerte: #9c3f3f;
+  --sur-alerte: #fffcf6;
+  --sauge: #748c76;
+  --sauge-fort: #506a55;
+  --sur-sauge: #fffcf6;
+  --couvercle-bois: #645746;
+  --couvercle-sauge: #5f7a64;
+  --couvercle-rose: #c08484;
+  --couvercle-jaune: #c2a55c;
+  --couvercle-lavande: #9583b3;
+  --papier-rose: #dda5a5;
+  --papier-jaune: #dcc68b;
+  --papier-lavande: #c5b5d9;
+  --papier-sauge: #a9bda9;
+  --papier-creme: #f1e4cb;
+  --verre: #ffffff;
+  --verre-trait: #9fb0a0;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --fond: #211d18;
+  --surface: #2d2821;
+  --texte: #f3eadb;
+  --texte-doux: #c3b39d;
+  --bordure: #453d32;
+  --trait: #8d7f6a;
+  --alerte: #eda6a0;
+  --sur-alerte: #211d18;
+  --sauge: #8fa891;
+  --sauge-fort: #a9c2ab;
+  --sur-sauge: #211d18;
+  --couvercle-bois: #8a7961;
+  --verre: #8fa393;
+  --verre-trait: #7f9381;
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-texte: var(--texte);
+  --color-doux: var(--texte-doux);
+  --color-bordure: var(--bordure);
+  --color-trait: var(--trait);
+  --color-alerte: var(--alerte);
+  --color-sur-alerte: var(--sur-alerte);
+  --color-sauge: var(--sauge);
+  --color-sauge-fort: var(--sauge-fort);
+  --color-sur-sauge: var(--sur-sauge);
+  --font-titre: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Nunito Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-fond font-sans text-texte antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--sauge-fort);
+    outline-offset: 3px;
+  }
+}

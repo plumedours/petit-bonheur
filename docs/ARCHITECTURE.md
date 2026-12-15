@@ -1,0 +1,60 @@
+# Architecture technique
+
+```text
+Téléphone (PWA React)  --HTTPS-->  Supabase : Auth, PostgreSQL + RLS, Storage privé, Realtime
+        ^
+        |  fichiers statiques publics
+   GitHub Pages
+```
+
+Il n'y a pas de serveur applicatif. Le code du navigateur est public et modifiable par n'importe qui :
+**toute règle de sécurité vit donc dans PostgreSQL et Storage**, jamais dans React.
+
+## Choix retenus
+
+| Sujet          | Choix                             | Raison                                                            |
+| -------------- | --------------------------------- | ----------------------------------------------------------------- |
+| Routage        | `HashRouter`                      | GitHub Pages ne sait pas rediriger les liens profonds             |
+| Chemin de base | `/petit-bonheur/`, aussi en local | Les erreurs de chemin se voient avant le déploiement              |
+| Données        | TanStack Query, en mémoire        | Aucun souvenir écrit sur l'appareil par le cache                  |
+| Écritures      | Fonctions RPC pour l'essentiel    | Opérations atomiques, contrôlées et sans relire du contenu scellé |
+| Traductions    | i18next                           | L'anglais sera un simple fichier à ajouter                        |
+| Polices        | Fontsource, hébergées avec l'app  | Aucune requête externe                                            |
+| TypeScript     | 6.x                               | `typescript-eslint` ne prend pas encore en charge la version 7    |
+
+## Points d'attention
+
+- **Authentification et `#`** : avec le flux implicite, Supabase renvoie ses jetons dans le fragment
+  d'URL, qui sert déjà au routeur. Prévoir le flux PKCE, qui renvoie `?code=`.
+- **Invitations** : le jeton est placé après le `#`. Il n'est ainsi pas envoyé à GitHub Pages. Pendant
+  la connexion, il est gardé dans `sessionStorage`, propre à l'onglet. Le QR code est dessiné sur
+  l'appareil.
+- **Dates** : saisies à l'heure du fuseau du bocal, enregistrées en UTC. Le compte à rebours corrige
+  l'horloge du téléphone avec `server_time`, pour l'affichage seulement.
+- **Photos** : réduites avec les API du navigateur, sans bibliothèque. Safari ne crée pas de WebP : le
+  JPEG prend le relais. HEIC : lu par Safari seulement. Ailleurs, un message propose le JPEG ; un
+  décodeur pèserait plus d'un mégaoctet pour un cas rare.
+- **Temps réel** : l'application écoute `jar_stats` et recharge ses bocaux. Elle les recharge aussi au
+  retour au premier plan et à la reconnexion.
+- **Tests de parcours** : `tests/e2e/backend.ts` imite l'API Supabase au-dessus des vraies migrations.
+- **Brouillons** : le texte en cours est la seule donnée privée qui pourra rester sur l'appareil. Il
+  sera effacé après confirmation du serveur ou à la déconnexion, et l'interface le dira.
+
+## Organisation
+
+```text
+src/app         assemblage : fournisseurs, routes
+src/features    une fonctionnalité par dossier
+src/components  éléments partagés (ui, jar, layout)
+src/lib         configuration, i18n, thème, clients
+src/utils       fonctions pures
+src/styles      design tokens
+tests/e2e       parcours Playwright
+supabase        migrations et tests SQL
+```
+
+Les tests unitaires sont à côté du fichier testé. Ceux de la base sont dans `tests/db`.
+
+## Dépendances à venir
+
+Les bibliothèques d'export seront installées à leur étape.
