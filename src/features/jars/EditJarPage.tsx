@@ -41,6 +41,7 @@ function EditJar({ jar }: { jar: Jar }) {
           timezone: jar.timezone,
         }}
         memoryCount={jar.memoryCount}
+        colors={jar.colors}
         datesLocked={due}
         onSaved={() => void navigate(back, { replace: true })}
       />

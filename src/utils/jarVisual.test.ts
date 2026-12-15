@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_PAPERS, splitLabel, visiblePaperCount } from './jarVisual';
+import { MAX_PAPERS, paperColors, splitLabel, visiblePaperCount } from './jarVisual';
 
 describe('visiblePaperCount', () => {
   it('dessine un papier par souvenir au début', () => {
@@ -17,6 +17,26 @@ describe('visiblePaperCount', () => {
   });
 
   it('tolère une valeur négative', () => expect(visiblePaperCount(-3)).toBe(0));
+});
+
+describe('paperColors', () => {
+  it('reprend exactement les couleurs choisies, dans l’ordre', () =>
+    expect(paperColors(['rose', 'creme', 'rose'], 3)).toEqual(['rose', 'creme', 'rose']));
+
+  it('montre toujours le dernier papier, sans bouger les autres', () => {
+    const all = Array.from({ length: 400 }, (_, i) => `c${i}`);
+    for (let n = 1; n < all.length; n++) {
+      const drawn = paperColors(all.slice(0, n).slice(-MAX_PAPERS), n);
+      expect(drawn).toHaveLength(visiblePaperCount(n));
+      expect(drawn).toContain(`c${n - 1}`);
+      const next = paperColors(all.slice(0, n + 1).slice(-MAX_PAPERS), n + 1);
+      if (next.length === drawn.length) {
+        expect(next.filter((color, slot) => color !== drawn[slot])).toEqual([`c${n}`]);
+      }
+    }
+  });
+
+  it('tolère un bocal vide', () => expect(paperColors([], 0)).toEqual([]));
 });
 
 describe('splitLabel', () => {

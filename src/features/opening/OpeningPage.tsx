@@ -40,6 +40,7 @@ function Opening({ jar }: { jar: Jar }) {
             name={jar.name}
             count={jar.memoryCount}
             theme={jar.theme}
+            colors={jar.colors}
             open={opened}
             className="h-auto w-60 overflow-visible"
           />

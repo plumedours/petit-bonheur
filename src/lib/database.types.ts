@@ -134,6 +134,7 @@ export type Database = {
           member_count: number
           memory_count: number
           photo_count: number
+          recent_colors: string[]
           storage_bytes: number
           updated_at: string
         }
@@ -143,6 +144,7 @@ export type Database = {
           member_count?: number
           memory_count?: number
           photo_count?: number
+          recent_colors?: string[]
           storage_bytes?: number
           updated_at?: string
         }
@@ -151,6 +153,7 @@ export type Database = {
           member_count?: number
           memory_count?: number
           photo_count?: number
+          recent_colors?: string[]
           storage_bytes?: number
           updated_at?: string
         }

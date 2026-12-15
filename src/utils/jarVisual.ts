@@ -14,6 +14,20 @@ export function visiblePaperCount(memoryCount: number): number {
   return Math.min(MAX_PAPERS, ONE_TO_ONE + Math.floor((MAX_PAPERS - ONE_TO_ONE) * progress));
 }
 
+/**
+ * Couleur de chaque papier dessiné, à partir des derniers souvenirs (du plus ancien au plus récent).
+ * Le dernier déposé est toujours visible, et les autres papiers gardent leur place.
+ */
+export function paperColors(recentColors: string[], memoryCount: number): string[] {
+  const papers = Math.min(visiblePaperCount(memoryCount), recentColors.length);
+  const slots: string[] = new Array<string>(papers);
+  for (let i = 0; i < papers; i++) {
+    const rank = memoryCount - papers + i;
+    slots[rank % papers] = recentColors[recentColors.length - papers + i] ?? 'creme';
+  }
+  return slots;
+}
+
 /** Répartit le nom du bocal sur deux lignes au plus pour tenir sur l'étiquette. */
 export function splitLabel(label: string, maxChars = 14): string[] {
   const lines: string[] = [];

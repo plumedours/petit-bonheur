@@ -23,6 +23,7 @@ type JarFormProps = {
   /** Propose le raccourci « une année ». */
   offerAnnual?: boolean;
   memoryCount?: number;
+  colors?: string[];
   datesLocked?: boolean;
   onSaved: () => void;
   children?: ReactNode;
@@ -34,6 +35,7 @@ export function JarForm({
   initial,
   offerAnnual = false,
   memoryCount = 0,
+  colors,
   datesLocked = false,
   onSaved,
   children,
@@ -93,6 +95,7 @@ export function JarForm({
         name={name || t('home.jarLabel')}
         count={memoryCount}
         theme={theme}
+        colors={colors}
         className="mx-auto h-auto w-36"
       />
 

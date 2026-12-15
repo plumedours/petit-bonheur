@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isJarTheme } from '@/utils/jarThemes';
-import { MAX_PAPERS, splitLabel, visiblePaperCount } from '@/utils/jarVisual';
+import { MAX_PAPERS, paperColors, splitLabel, visiblePaperCount } from '@/utils/jarVisual';
 
 const COLORS = ['rose', 'jaune', 'lavande', 'sauge', 'creme'] as const;
 const PER_ROW = 6;
@@ -23,12 +23,21 @@ const PAPERS = Array.from({ length: MAX_PAPERS }, (_, i) => {
 const BODY =
   'M74 58H166C166 80 208 84 208 118V238A36 36 0 0 1 172 274H68A36 36 0 0 1 32 238V118C32 84 74 80 74 58Z';
 
-type JarProps = { name: string; count: number; theme?: string; open?: boolean; className?: string };
+type JarProps = {
+  name: string;
+  count: number;
+  theme?: string;
+  /** Couleurs des derniers papiers. Sans elles, un mélange décoratif. */
+  colors?: string[];
+  open?: boolean;
+  className?: string;
+};
 
-export function Jar({ name, count, theme, open = false, className }: JarProps) {
+export function Jar({ name, count, theme, colors, open = false, className }: JarProps) {
   const { t } = useTranslation();
   const id = useId();
   const lines = splitLabel(name);
+  const chosen = colors && paperColors(colors, count);
   const lid = isJarTheme(theme) ? theme : 'bois';
   return (
     <svg
@@ -64,7 +73,7 @@ export function Jar({ name, count, theme, open = false, className }: JarProps) {
               width="34"
               height="24"
               rx="3"
-              fill={`var(--papier-${paper.color})`}
+              fill={`var(--papier-${chosen?.[i] ?? paper.color}, var(--papier-creme))`}
               stroke="#4a3f32"
               strokeOpacity="0.16"
             />

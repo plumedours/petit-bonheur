@@ -18,6 +18,7 @@ export function JarSummary({ jar }: { jar: Jar }) {
         name={jar.name}
         count={jar.memoryCount}
         theme={jar.theme}
+        colors={jar.colors}
         className="h-auto w-56"
       />
       <p className="mt-4 font-titre text-2xl font-semibold">

@@ -13,12 +13,15 @@ export function DepositDone({
   jar,
   color,
   count,
+  colorsBefore,
   onAgain,
 }: {
   jar: Jar;
   color: PaperColor;
   /** Nombre de souvenirs après le dépôt. */
   count: number;
+  /** Couleurs des papiers avant ce dépôt. */
+  colorsBefore: string[];
   onAgain: () => void;
 }) {
   const { t } = useTranslation();
@@ -38,6 +41,7 @@ export function DepositDone({
             name={jar.name}
             count={landed ? count : count - 1}
             theme={jar.theme}
+            colors={landed ? [...colorsBefore, color] : colorsBefore}
             open={!landed}
             className="h-auto w-56 overflow-visible"
           />

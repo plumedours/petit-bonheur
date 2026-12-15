@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/), versions sémantiques.
 
+## [0.7.1] - 2026-12-15
+
+### Corrigé
+
+- Les papiers dessinés dans le bocal ont la couleur choisie au moment du dépôt (nouvelle migration).
+
 ## [0.7.0] - 2026-12-15
 
 ### Ajouté

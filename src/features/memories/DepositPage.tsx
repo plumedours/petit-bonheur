@@ -17,6 +17,8 @@ import { clearDraft, loadDraft, newDraft, PAPER_COLORS, saveDraft, type Draft } 
 import { PhotoPicker } from './PhotoPicker';
 import { useStorageUsage } from './useStorageUsage';
 
+type JarBefore = { count: number; colors: string[] };
+
 export function DepositPage() {
   const { id } = useParams();
   return <JarGate id={id}>{(jar) => <Deposit jar={jar} />}</JarGate>;
@@ -25,14 +27,15 @@ export function DepositPage() {
 function Deposit({ jar }: { jar: Jar }) {
   const { t } = useTranslation();
   const [round, setRound] = useState(0);
-  const [done, setDone] = useState<{ draft: Draft; count: number } | null>(null);
+  const [done, setDone] = useState<{ draft: Draft; before: JarBefore } | null>(null);
 
   if (done) {
     return (
       <DepositDone
         jar={jar}
         color={done.draft.color}
-        count={done.count}
+        count={done.before.count + 1}
+        colorsBefore={done.before.colors}
         onAgain={() => {
           setDone(null);
           setRound(round + 1);
@@ -47,10 +50,18 @@ function Deposit({ jar }: { jar: Jar }) {
       </Screen>
     );
   }
-  return <DepositForm key={round} jar={jar} onDone={(draft, count) => setDone({ draft, count })} />;
+  return (
+    <DepositForm key={round} jar={jar} onDone={(draft, before) => setDone({ draft, before })} />
+  );
 }
 
-function DepositForm({ jar, onDone }: { jar: Jar; onDone: (draft: Draft, count: number) => void }) {
+function DepositForm({
+  jar,
+  onDone,
+}: {
+  jar: Jar;
+  onDone: (draft: Draft, before: JarBefore) => void;
+}) {
   const { t } = useTranslation();
   const contentId = useId();
   const userId = useSession().user.id;
@@ -72,8 +83,8 @@ function DepositForm({ jar, onDone }: { jar: Jar; onDone: (draft: Draft, count: 
   };
 
   const deposit = useMutation({
-    // Compteur lu au départ : la synchronisation peut l'actualiser avant la fin du dépôt.
-    mutationFn: async (countBefore: number) => {
+    // État lu au départ : la synchronisation peut l'actualiser avant la fin du dépôt.
+    mutationFn: async (before: JarBefore) => {
       await depositMemory({
         jarId: jar.id,
         draft,
@@ -81,11 +92,11 @@ function DepositForm({ jar, onDone }: { jar: Jar; onDone: (draft: Draft, count: 
         onAttempt: update,
         onProgress: setProgress,
       });
-      return countBefore + 1;
+      return before;
     },
-    onSuccess: (count) => {
+    onSuccess: (before) => {
       clearDraft(userId, jar.id);
-      onDone(draft, count);
+      onDone(draft, before);
       void queryClient.invalidateQueries({ queryKey: ['jars'] });
       void queryClient.invalidateQueries({ queryKey: ['storage-usage'] });
       void queryClient.invalidateQueries({ queryKey: ['my-deposits', jar.id] });
@@ -103,7 +114,8 @@ function DepositForm({ jar, onDone }: { jar: Jar; onDone: (draft: Draft, count: 
         onSubmit={(event) => {
           event.preventDefault();
           setShowEmpty(empty);
-          if (!empty && !sending && !preparing) deposit.mutate(jar.memoryCount);
+          if (!empty && !sending && !preparing)
+            deposit.mutate({ count: jar.memoryCount, colors: jar.colors });
         }}
       >
         <div>

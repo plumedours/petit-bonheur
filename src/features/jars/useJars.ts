@@ -10,7 +10,7 @@ async function fetchJars() {
   const { data, error } = await supabase
     .from('jars')
     .select(
-      'id, owner_id, name, description, theme, start_at, opening_at, timezone, effective_status, jar_stats(memory_count, photo_count, member_count)',
+      'id, owner_id, name, description, theme, start_at, opening_at, timezone, effective_status, jar_stats(memory_count, photo_count, member_count, recent_colors)',
     )
     .order('opening_at');
   if (error) throw error;
@@ -18,6 +18,7 @@ async function fetchJars() {
     ...jar,
     status: effective_status as JarStatus,
     memoryCount: jar_stats?.memory_count ?? 0,
+    colors: jar_stats?.recent_colors ?? [],
     memberCount: jar_stats?.member_count ?? 0,
   }));
 }

@@ -45,6 +45,11 @@ test('dépose un texte une seule fois et garde le brouillon', async ({ page, con
   await submit(page).dblclick();
   await expect(done(page)).toBeVisible();
   await expect(page.getByText('1 petit bonheur')).toBeVisible();
+  // Le papier dessiné dans le bocal a la couleur choisie.
+  await expect(page.getByTestId('paper').locator('rect')).toHaveAttribute(
+    'fill',
+    /--papier-lavande/,
+  );
   expect(await backend.admin('select content, paper_color, state from memories')).toEqual([
     { content: 'Été 🌻\ndeuxième ligne', paper_color: 'lavande', state: 'sealed' },
   ]);

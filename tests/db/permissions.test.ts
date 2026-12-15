@@ -57,6 +57,25 @@ describe('avant l’ouverture', () => {
     }
   });
 
+  it('les compteurs donnent les couleurs des papiers, rien d’autre', async () => {
+    for (const color of ['rose', 'creme', 'lavande']) {
+      await t.as(b, `select begin_memory($1, $2, 'secret', $3)`, [crypto.randomUUID(), jar, color]);
+    }
+    const row = await t.stats(a, jar);
+    expect(row).toMatchObject({ recent_colors: ['rose', 'creme', 'lavande'] });
+    expect(Object.keys(row!).sort()).toEqual([
+      'jar_id',
+      'member_count',
+      'memory_count',
+      'photo_count',
+      'recent_colors',
+      'storage_bytes',
+      'updated_at',
+    ]);
+    for (let i = 0; i < 40; i++) await t.addText(b, jar, 'x');
+    expect((await t.stats(a, jar))!.recent_colors).toHaveLength(36);
+  });
+
   it('my_deposits liste ses dépôts sans contenu', async () => {
     await t.addText(a, jar, 'secret de A');
     await t.addText(b, jar, 'secret de B');
