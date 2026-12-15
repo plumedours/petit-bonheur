@@ -38,6 +38,13 @@ Il n'y a pas de serveur applicatif. Le code du navigateur est public et modifiab
   Aucune URL signée n'est créée, donc aucune ne peut fuiter.
 - **Ordre au hasard** : calculé à partir de la personne et du bocal, donc stable d'une visite à l'autre.
   La progression (`memory_reads`) suffit à reprendre la lecture.
+- **Exports** : créés sur l'appareil, avec des outils chargés seulement à ce moment-là.
+  - PDF : `jspdf`, texte réel et polices statiques de `src/assets/pdf-fonts`, extraites des polices
+    Fontsource avec `fonttools`. Les caractères absents de ces polices (emojis, autres alphabets) sont
+    dessinés en image ; `fontCoverage.ts` en donne la liste.
+  - Diaporama : une page HTML autonome dont la politique CSP n'autorise que son propre script. Un souvenir
+    contenant du code reste du texte.
+  - ZIP : `fflate`. `souvenirs.json` contient un numéro de version, pour une importation future.
 - **Temps réel** : l'application écoute `jar_stats` et recharge ses bocaux. Elle les recharge aussi au
   retour au premier plan et à la reconnexion.
 - **Tests de parcours** : `tests/e2e/backend.ts` imite l'API Supabase au-dessus des vraies migrations.
@@ -61,4 +68,4 @@ Les tests unitaires sont à côté du fichier testé. Ceux de la base sont dans 
 
 ## Dépendances à venir
 
-Les bibliothèques d'export seront installées à leur étape.
+Aucune prévue pour la version 1.0.

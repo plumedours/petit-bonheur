@@ -70,7 +70,10 @@ async function callRpc(t: TestDatabase, user: string, name: string, args: Record
     `select * from ${call} as value`,
     keys.map((key) => (key === 'p_attachments' ? JSON.stringify(args[key]) : args[key])),
   );
-  if (fn.proretset) return { rows };
+  if (fn.proretset) {
+    // Comme PostgREST : « setof text » donne une liste de textes, pas d'objets.
+    return { rows: fn.type === 'text' ? rows.map((row) => row.value) : rows };
+  }
   return { value: fn.type === 'void' ? null : rows[0]!.value };
 }
 

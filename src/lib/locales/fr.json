@@ -209,7 +209,9 @@
     "discover": "Découvrir les souvenirs",
     "continue": "Continuer la découverte",
     "progress": "{{read}} sur {{total}} découverts",
-    "readAgain": "Relire les souvenirs"
+    "readAgain": "Relire les souvenirs",
+    "browse": "Rechercher un souvenir",
+    "export": "Garder une copie"
   },
   "jarForm": {
     "titleNew": "Créer un bocal",
@@ -246,7 +248,9 @@
     "deleteYes": "Oui, supprimer",
     "archive": "Archiver ce bocal",
     "unarchive": "Sortir des archives",
-    "archiveHint": "Un bocal archivé reste lisible par tous ses participants."
+    "archiveHint": "Un bocal archivé reste lisible par tous ses participants.",
+    "deleteOpened": "Les souvenirs et les photos de tous les participants seront définitivement effacés. Garde d'abord une copie.",
+    "exportFirst": "Garder une copie avant"
   },
   "members": {
     "title": "Participants",
@@ -408,5 +412,52 @@
     "previousPhoto": "Photo précédente",
     "nextPhoto": "Photo suivante",
     "photoFailed": "Photo non chargée. Réessayer"
+  },
+  "browse": {
+    "title": "Tous les souvenirs",
+    "search": "Rechercher",
+    "hint": "Un mot, un prénom ou un mois.",
+    "results_zero": "Aucun souvenir trouvé",
+    "results_one": "{{count}} souvenir",
+    "results_other": "{{count}} souvenirs",
+    "more": "Afficher la suite"
+  },
+  "export": {
+    "title": "Garder une copie",
+    "intro": "Crée un fichier avec tous les souvenirs de ce bocal, à conserver ou à offrir.",
+    "working": "Préparation…",
+    "photos": "Photos : {{done}} sur {{total}}",
+    "building": "Mise en page : {{done}} sur {{total}}",
+    "ready": "C'est prêt ({{size}}).",
+    "save": "Enregistrer",
+    "share": "Partager",
+    "private": "Tout est créé sur cet appareil, rien n'est envoyé ailleurs. Garde plus d'un exemplaire, par exemple sur ton ordinateur et sur une clé USB.",
+    "pdf": {
+      "title": "Livre souvenir",
+      "hint": "Un PDF à feuilleter sur téléphone ou à imprimer.",
+      "create": "Créer le livre PDF"
+    },
+    "html": {
+      "title": "Diaporama",
+      "hint": "Une page à ouvrir sur un ordinateur, même sans Internet. Idéale sur un grand écran.",
+      "create": "Créer le diaporama"
+    },
+    "zip": {
+      "title": "Archive complète",
+      "hint": "Toutes les photos séparées, les textes et un album. Le meilleur choix pour conserver longtemps.",
+      "create": "Créer l'archive ZIP"
+    },
+    "file": {
+      "start": "Lancer le diaporama",
+      "slideshow": "Diaporama",
+      "previous": "Souvenir précédent",
+      "next": "Souvenir suivant",
+      "pause": "Pause",
+      "play": "Lecture",
+      "close": "Quitter",
+      "photoAlt": "Photo du {{date}}",
+      "madeWith": "Créé avec Petit Bonheur",
+      "readme": "PETIT BONHEUR\n\nCette archive contient tous les souvenirs d'un bocal ouvert.\n\nalbum.html       Album et diaporama, à ouvrir dans un navigateur, même sans Internet.\n                 Décompresse d'abord toute l'archive : il a besoin du dossier photos.\nsouvenirs.txt    Tous les messages, lisibles partout.\nsouvenirs.json   Les mêmes données, pour un programme ou une importation future.\nphotos           Les photos, nommées par numéro de souvenir et par date.\n\nCes fichiers ne sont pas chiffrés : range-les comme un album de famille.\n"
+    }
   }
 }

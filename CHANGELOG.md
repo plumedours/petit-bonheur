@@ -2,6 +2,14 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/), versions sémantiques.
 
+## [0.8.0] - 2026-12-15
+
+### Ajouté
+
+- Copies d'un bocal ouvert : livre PDF, diaporama hors ligne, archive ZIP (photos, textes, album, JSON).
+- Recherche dans les souvenirs, sans tenir compte des accents.
+- Suppression d'un bocal ouvert, avec proposition d'en garder une copie avant.
+
 ## [0.7.1] - 2026-12-15
 
 ### Corrigé

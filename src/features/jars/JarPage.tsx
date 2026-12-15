@@ -33,6 +33,12 @@ export function JarPage() {
           )}
           <div className="mt-7">
             <NavList>
+              {(jar.status === 'opened' || jar.status === 'archived') && jar.memoryCount > 0 && (
+                <>
+                  <NavRow to={`/bocaux/${jar.id}/souvenirs`}>{t('jars.browse')}</NavRow>
+                  <NavRow to={`/bocaux/${jar.id}/exporter`}>{t('jars.export')}</NavRow>
+                </>
+              )}
               <NavRow to={`/bocaux/${jar.id}/participants`}>
                 <span>
                   {t('jars.members')}

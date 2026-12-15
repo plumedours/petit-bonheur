@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Navigate, useNavigate, useParams } from 'react-router';
+import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { ConfirmButton } from '@/components/ui/ConfirmButton';
 import { Notice } from '@/components/ui/Notice';
+import { buttonStyles } from '@/components/ui/styles';
 import { useSession } from '@/features/auth/authContext';
 import { errorKey } from '@/lib/errors';
 import { toInputValue } from '@/utils/dates';
@@ -58,9 +59,18 @@ function EditJar({ jar }: { jar: Jar }) {
           <p className="text-sm text-doux">{t('jarForm.archiveHint')}</p>
         </div>
       )}
-      {/* Après l'ouverture, la suppression attendra l'export (étape 14). */}
-      {!due && (
+      {jar.status !== 'ready' && (
         <div className="mt-10 grid gap-3">
+          {due && (
+            <>
+              <p>{t('jarForm.deleteOpened')}</p>
+              {jar.memoryCount > 0 && (
+                <Link to={`/bocaux/${jar.id}/exporter`} className={buttonStyles.secondary}>
+                  {t('jarForm.exportFirst')}
+                </Link>
+              )}
+            </>
+          )}
           {remove.error && <Notice tone="error">{t(errorKey(remove.error))}</Notice>}
           <ConfirmButton
             question={t('jarForm.deleteConfirm')}

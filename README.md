@@ -5,8 +5,9 @@ _Les petits moments font les grands souvenirs._
 Un bocal à souvenirs à remplir à plusieurs, en couple, en famille ou entre amis. Chacun y dépose
 des petits mots et des photos. Tout reste scellé jusqu'à la date d'ouverture, puis se découvre ensemble.
 
-> **En construction (0.7.1).** On peut créer un bocal, inviter, déposer des souvenirs
-> avec photos, puis l'ouvrir. La recherche, les exports et la sauvegarde restent à faire. Voir la [feuille de route](docs/ROADMAP.md).
+> **En construction (0.8.0).** On peut créer un bocal, inviter, déposer des souvenirs
+> avec photos, puis l'ouvrir. Il peut aussi être exporté en PDF, diaporama ou
+> archive. La sauvegarde complète reste à faire. Voir la [feuille de route](docs/ROADMAP.md).
 
 ## Démarrer
 
@@ -38,3 +39,6 @@ authentification, stockage) pour les données.
 ## Droits
 
 Ce dépôt est public mais n'a pas de licence libre. Tous droits réservés.
+
+Exception : les polices Fraunces et Nunito Sans (`src/assets/pdf-fonts`) sont sous licence SIL Open Font
+License 1.1.

@@ -12,11 +12,11 @@
 - [x] 7. Invitations
 - [x] 8. Dépôt d'un souvenir
 - [x] 9. Photos et quotas
-- [ ] 10. Synchronisation (écrit et testé localement, à vérifier en réel)
+- [ ] 10. Synchronisation (compteurs en direct à vérifier en réel)
 - [ ] 11. Direction artistique (commencée : tokens, logo, bocal)
 - [ ] 12. Écrans (commencée : accueil, sans connexion)
-- [ ] 13. Ouverture (écrite et testée localement, à vérifier en réel)
-- [ ] 14. Archives, exports, sauvegardes
+- [x] 13. Ouverture
+- [ ] 14. Archives et exports écrits et testés localement ; sauvegarde complète à faire
 - [ ] 15. PWA (testée dans Chromium, à vérifier sur de vrais téléphones)
 - [x] 16. GitHub et déploiement
 - [ ] 17. Tests complets, dont téléphones réels

@@ -12,7 +12,7 @@ import { JarGate } from '@/features/jars/JarGate';
 import type { Jar } from '@/features/jars/useJars';
 import { formatDay } from '@/utils/dates';
 import { isReadingOrder, orderMemories, type ReadingOrder } from '@/utils/readingOrder';
-import { PhotoGallery } from './PhotoGallery';
+import { PaperCard } from './PaperCard';
 import { photoQuery, useMarkRead, useMemories, useReads, type Memory } from './useMemories';
 import { useWakeLock } from './useWakeLock';
 
@@ -157,35 +157,26 @@ function Paper({ memory, together }: { memory: Memory; together: boolean }) {
       initial={{ scaleY: 0.2, rotateX: 50, opacity: 0 }}
       animate={{ scaleY: 1, rotateX: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      style={{
-        background: `var(--papier-${memory.paper_color}, var(--papier-creme))`,
-        originY: 0,
-        transformPerspective: 900,
-      }}
-      className="rounded-lg p-6 text-[#3d3327] shadow-md outline-none"
+      style={{ originY: 0, transformPerspective: 900 }}
+      className="outline-none"
     >
-      {memory.content && (
-        <p
-          className={`font-titre wrap-anywhere whitespace-pre-line ${together ? 'text-3xl leading-snug' : 'text-xl leading-relaxed'}`}
-        >
-          {memory.content}
-        </p>
-      )}
-      {memory.photos.length > 0 && <PhotoGallery photos={memory.photos} />}
-      <footer className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <span>{formatDay(memory.memory_date)}</span>
-        {revealed ? (
-          <span className="font-semibold wrap-anywhere">{author}</span>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setRevealed(true)}
-            className="min-h-11 font-semibold underline"
-          >
-            {t('reading.whoWrote')}
-          </button>
-        )}
-      </footer>
+      <PaperCard
+        memory={memory}
+        large={together}
+        signature={
+          revealed ? (
+            <span className="font-semibold wrap-anywhere">{author}</span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setRevealed(true)}
+              className="min-h-11 font-semibold underline"
+            >
+              {t('reading.whoWrote')}
+            </button>
+          )
+        }
+      />
     </motion.article>
   );
 }

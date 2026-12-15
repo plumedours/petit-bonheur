@@ -79,12 +79,25 @@ export default defineConfig(({ mode }) => ({
         // Uniquement les fichiers publics de l'interface. Aucun « runtimeCaching » : les réponses
         // de Supabase, les photos et les URL signées ne sont jamais mises en cache.
         globPatterns: ['**/*.{html,js,css,svg,png}', '**/*-latin-wght-*.woff2'],
+        // Outils d'export : téléchargés seulement quand on s'en sert.
+        globIgnores: ['**/{buildPdf,buildSlideshow,buildZip,imageTools,jspdf}*'],
         navigateFallback: `${BASE}index.html`,
         cleanupOutdatedCaches: true,
       },
     }),
   ],
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // Options de jsPDF que l'application n'utilise pas : inutile de les publier.
+      ...Object.fromEntries(
+        ['html2canvas', 'dompurify', 'canvg'].map((name) => [
+          name,
+          fileURLToPath(new URL('./src/lib/emptyModule.ts', import.meta.url)),
+        ]),
+      ),
+    },
+  },
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   test: {
     projects: [

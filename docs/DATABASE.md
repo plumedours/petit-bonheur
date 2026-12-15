@@ -54,7 +54,9 @@ inachevé expire après 24 h et devient nettoyable.
 
 - **Photo.** Storage exige un droit de lecture pour supprimer. Ce droit n'est donné qu'une fois le
   souvenir retiré du bocal, à la personne chargée de l'effacer. Le scellement reste intact.
-- **Bocal.** Avant l'ouverture, le propriétaire ne peut pas détruire un bocal contenant les souvenirs
+- **Bocal.** Supprimer un bocal efface ses souvenirs, membres, invitations, compteurs et progressions
+  dans la même opération. Ses photos deviennent aussitôt illisibles, puis l'application les efface du
+  stockage ; en cas de coupure, elle termine à la visite suivante de la personne. Avant l'ouverture, le propriétaire ne peut pas détruire un bocal contenant les souvenirs
   des autres.
 - **Compte.** `prepare_account_deletion` transmet ou supprime les bocaux et traite les souvenirs
   (gardés sans auteur, ou effacés). L'application efface les fichiers, puis `delete_account` supprime

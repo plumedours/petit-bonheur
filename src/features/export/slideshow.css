@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8f3e9;color:#3d3327;font:17px/1.6 "Nunito Sans",system-ui,sans-serif}
+header{text-align:center;padding:12vh 24px 8vh}
+h1{font:600 clamp(2.2rem,7vw,4rem)/1.1 Fraunces,Georgia,serif;margin:0 0 .4em;overflow-wrap:anywhere}
+header p{margin:.2em auto;max-width:36em}
+.description{white-space:pre-line}
+main{max-width:680px;margin:0 auto;padding:0 20px;display:grid;gap:32px}
+article{background:var(--papier);border-radius:10px;padding:28px;box-shadow:0 2px 10px #3d332726;break-inside:avoid}
+.texte{font:400 1.35rem/1.55 Fraunces,Georgia,serif;white-space:pre-line;overflow-wrap:anywhere;margin:0}
+.texte+.photos{margin-top:20px}
+.photos{display:grid;gap:10px}
+.photos:not(.n1){grid-template-columns:1fr 1fr}
+.photos img{display:block;width:100%;height:auto;border-radius:6px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:18px}
+footer span{font-weight:700;overflow-wrap:anywhere}
+.fin{text-align:center;padding:8vh 24px;color:#75634f}
+button{font:600 1rem "Nunito Sans",system-ui,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:99px;background:#506a55;color:#fffcf6;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid #506a55;outline-offset:3px}
+#start{margin-top:28px;font-size:1.1rem;min-height:54px;padding:0 32px}
+.diaporama{overflow:hidden}
+#scene{position:fixed;inset:0;background:#211d18;display:grid;grid-template-rows:1fr auto;z-index:1}
+#diapo{overflow:auto;display:grid;padding:4vmin}
+#diapo article{margin:auto;width:min(1100px,100%);animation:apparait .6s ease-out}
+#diapo .texte{font-size:clamp(1.4rem,3.2vmin + .6rem,2.6rem);line-height:1.4}
+#diapo .photos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+#diapo .photos img{width:auto;max-width:100%;max-height:62vh;object-fit:contain}
+#diapo .photos.n2 img{max-width:calc(50% - 5px)}
+#diapo .photos.n3 img,#diapo .photos.n4 img,#diapo .photos.n5 img{max-width:calc(50% - 5px);max-height:36vh}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:10px;color:#f3eadb}
+nav button{background:#453d32;color:#f3eadb}
+nav button:focus-visible{outline-color:#a9c2ab}
+#position{min-width:5em;text-align:center}
+@keyframes apparait{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){#diapo article{animation:none}}
+@media print{body{background:none}#start,#scene{display:none!important}article{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
