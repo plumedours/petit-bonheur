@@ -38,6 +38,11 @@ Il n'y a pas de serveur applicatif. Le code du navigateur est public et modifiab
   Aucune URL signée n'est créée, donc aucune ne peut fuiter.
 - **Ordre au hasard** : calculé à partir de la personne et du bocal, donc stable d'une visite à l'autre.
   La progression (`memory_reads`) suffit à reprendre la lecture.
+- **Notifications** : toutes les 10 minutes, `pg_cron` remplit une file d'attente. S'il y a quelque chose
+  à envoyer, `pg_net` appelle la fonction Supabase `notifications`, qui chiffre (RFC 8291) et envoie, sans
+  bibliothèque ni service payant. Elle crée ses clés à sa première utilisation et les garde dans
+  `private.push_config`. `public/push-sw.js` affiche les messages. Le service worker n'existe pas avec
+  `npm run dev` : essayer sur le site publié.
 - **Exports** : créés sur l'appareil, avec des outils chargés seulement à ce moment-là.
   - PDF : `jspdf`, texte réel et polices statiques de `src/assets/pdf-fonts`, extraites des polices
     Fontsource avec `fonttools`. Les caractères absents de ces polices (emojis, autres alphabets) sont

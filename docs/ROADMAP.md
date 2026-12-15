@@ -16,7 +16,7 @@
 - [ ] 11. Direction artistique (commencée : tokens, logo, bocal)
 - [ ] 12. Écrans (commencée : accueil, sans connexion)
 - [x] 13. Ouverture
-- [ ] 14. Archives et exports écrits et testés localement ; sauvegarde complète à faire
+- [x] 14. Archives et exports. Sauvegarde complète : écartée pour l'instant (voir plus bas)
 - [ ] 15. PWA (testée dans Chromium, à vérifier sur de vrais téléphones)
 - [x] 16. GitHub et déploiement
 - [ ] 17. Tests complets, dont téléphones réels
@@ -25,6 +25,11 @@
 
 ## Décisions prises
 
+- **Pas de sauvegarde complète** pour l'instant, choix du 15 décembre 2026. Risque accepté : si le projet
+  Supabase est perdu avant l'ouverture d'un bocal, ses souvenirs le sont aussi.
+- **Supabase conservé.** Neon ne met pas en pause les projets gratuits, mais la connexion, les photos, le
+  temps réel et le scellement seraient à refaire.
+- Notifications avancées à la version 0.9 (prévues « plus tard » au départ).
 - Dépôt public sans licence, GitHub Pages. Inscriptions fermées dans Supabase une fois tout le monde connecté.
 - Création de bocaux réservée aux personnes invitées dans un bocal ; seul le créateur d'un bocal y invite.
 - Connexion Google, et comptes créés à la main en secours.

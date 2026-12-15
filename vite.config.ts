@@ -80,9 +80,10 @@ export default defineConfig(({ mode }) => ({
         // de Supabase, les photos et les URL signées ne sont jamais mises en cache.
         globPatterns: ['**/*.{html,js,css,svg,png}', '**/*-latin-wght-*.woff2'],
         // Outils d'export : téléchargés seulement quand on s'en sert.
-        globIgnores: ['**/{buildPdf,buildSlideshow,buildZip,imageTools,jspdf}*'],
+        globIgnores: ['push-sw.js', '**/{buildPdf,buildSlideshow,buildZip,imageTools,jspdf}*'],
         navigateFallback: `${BASE}index.html`,
         cleanupOutdatedCaches: true,
+        importScripts: ['push-sw.js'],
       },
     }),
   ],
@@ -112,7 +113,7 @@ export default defineConfig(({ mode }) => ({
       },
       {
         // Vrai PostgreSQL en WebAssembly : fonctionne sous Windows et en CI, sans Docker.
-        test: { name: 'base', environment: 'node', include: ['tests/db/**/*.test.ts'] },
+        test: { name: 'base', environment: 'node', include: ['tests/{db,functions}/**/*.test.ts'] },
       },
     ],
   },

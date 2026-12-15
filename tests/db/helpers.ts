@@ -24,6 +24,17 @@ export async function createDatabase() {
     });
   }
 
+  /** Comme la fonction « notifications », avec la clé secrète du serveur. */
+  async function asServer<T = Record<string, unknown>>(
+    sql: string,
+    params: unknown[] = [],
+  ): Promise<T[]> {
+    return db.transaction(async (tx) => {
+      await tx.exec(`set local role service_role`);
+      return (await tx.query<T>(sql, params)).rows;
+    });
+  }
+
   async function admin<T = Record<string, unknown>>(
     sql: string,
     params: unknown[] = [],
@@ -121,6 +132,7 @@ export async function createDatabase() {
   return {
     db,
     as,
+    asServer,
     admin,
     createUser,
     createJar,

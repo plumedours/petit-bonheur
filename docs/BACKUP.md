@@ -1,6 +1,7 @@
 # Sauvegarde et restauration
 
-> Procédure détaillée et testée prévue à l'étape 14.
+> Sauvegarde complète non mise en place, par choix (voir la feuille de route). Ce document en garde les
+> principes si elle devient nécessaire.
 
 L'offre gratuite de Supabase n'inclut pas de sauvegarde automatique (vérifié en décembre 2026).
 

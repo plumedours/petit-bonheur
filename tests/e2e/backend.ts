@@ -5,6 +5,8 @@ import { createDatabase, type TestDatabase } from '../db/helpers';
  * Faux Supabase pour les tests de parcours : les vraies migrations dans un PostgreSQL local, derrière
  * une imitation minimale de l'API REST. Les règles d'accès testées sont donc les vraies.
  */
+export const PUSH_KEY =
+  'BP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
 
 // Équivalent SQL des lectures faites par l'application.
@@ -30,6 +32,7 @@ const QUERIES: Record<string, (url: URL) => [string, unknown[]]> = {
     ],
   ],
   memory_reads: () => [`select memory_id from memory_reads order by memory_id`, []],
+  notification_preferences: () => [`select * from notification_preferences`, []],
   jar_members: (url) => [
     `select user_id, role, joined_at,
        (select jsonb_build_object('display_name', p.display_name) from profiles p where p.id = m.user_id) as profiles
@@ -110,6 +113,11 @@ export async function startBackend() {
       }
       if (url.pathname === '/auth/v1/token') return json(session);
       if (url.pathname.startsWith('/auth/')) return json({});
+      if (url.pathname === '/functions/v1/notifications') {
+        const { action } = request.postDataJSON() as { action: string };
+        // Clé publique de test, valide mais sans usage réel.
+        return json(action === 'setup' ? { publicKey: PUSH_KEY } : { sent: 1 });
+      }
 
       const single = request.headers()['accept']?.includes('pgrst.object');
       const reply = (rows: unknown[]) => {

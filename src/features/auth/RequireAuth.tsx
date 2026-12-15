@@ -1,6 +1,7 @@
 import { Navigate, Outlet } from 'react-router';
 import { LoadingScreen } from '@/components/layout/LoadingScreen';
 import { useLiveCounters } from '@/features/jars/useLiveCounters';
+import { usePushInApp } from '@/features/notifications/useNotifications';
 import { useAuth } from './authContext';
 
 export function RequireAuth() {
@@ -13,5 +14,6 @@ export function RequireAuth() {
 
 function SignedInArea() {
   useLiveCounters();
+  usePushInApp();
   return <Outlet />;
 }

@@ -356,6 +356,51 @@ export type Database = {
           },
         ]
       }
+      notification_preferences: {
+        Row: {
+          deposits_enabled: boolean
+          last_weekly_on: string | null
+          opening_enabled: boolean
+          timezone: string
+          updated_at: string
+          user_id: string
+          weekly_day: number
+          weekly_enabled: boolean
+          weekly_hour: number
+        }
+        ComputedFields: never
+        Insert: {
+          deposits_enabled?: boolean
+          last_weekly_on?: string | null
+          opening_enabled?: boolean
+          timezone?: string
+          updated_at?: string
+          user_id: string
+          weekly_day?: number
+          weekly_enabled?: boolean
+          weekly_hour?: number
+        }
+        Update: {
+          deposits_enabled?: boolean
+          last_weekly_on?: string | null
+          opening_enabled?: boolean
+          timezone?: string
+          updated_at?: string
+          user_id?: string
+          weekly_day?: number
+          weekly_enabled?: boolean
+          weekly_hour?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_path: string | null
@@ -386,6 +431,42 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          p256dh: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          p256dh: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       storage_cleanup: {
         Row: {
@@ -431,6 +512,19 @@ export type Database = {
         }
         Returns: Json
       }
+      claim_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          auth: string
+          endpoint: string
+          jar_id: string
+          jar_name: string
+          kind: string
+          notification_id: string
+          p256dh: string
+          subscription_id: string
+        }[]
+      }
       create_invitation: {
         Args: { p_jar: string; p_max_uses?: number; p_valid_hours?: number }
         Returns: {
@@ -454,6 +548,10 @@ export type Database = {
       delete_account: { Args: Record<PropertyKey, never>; Returns: undefined }
       delete_jar: { Args: { p_jar: string }; Returns: undefined }
       delete_memory: { Args: { p_id: string }; Returns: undefined }
+      delete_push_subscription: {
+        Args: { p_endpoint: string }
+        Returns: undefined
+      }
       effective_status: {
         Args: {
           j: Omit<
@@ -464,6 +562,10 @@ export type Database = {
         Returns: string
       }
       finalize_memory: { Args: { p_id: string }; Returns: string }
+      finish_notifications: {
+        Args: { p_dead_subscriptions: string[]; p_sent: string[] }
+        Returns: undefined
+      }
       finish_storage_cleanup: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -491,11 +593,35 @@ export type Database = {
           opening_at: string
         }[]
       }
+      push_config_get: { Args: Record<PropertyKey, never>; Returns: Json }
+      push_config_init: {
+        Args: {
+          p_private_jwk: Json
+          p_project_url: string
+          p_public_key: string
+        }
+        Returns: Json
+      }
       remove_member: {
         Args: { p_jar: string; p_user: string }
         Returns: undefined
       }
       revoke_invitation: { Args: { p_invitation: string }; Returns: undefined }
+      save_notification_preferences: {
+        Args: {
+          p_deposits_enabled: boolean
+          p_opening_enabled: boolean
+          p_timezone: string
+          p_weekly_day: number
+          p_weekly_enabled: boolean
+          p_weekly_hour: number
+        }
+        Returns: undefined
+      }
+      save_push_subscription: {
+        Args: { p_auth: string; p_endpoint: string; p_p256dh: string }
+        Returns: undefined
+      }
       server_time: { Args: Record<PropertyKey, never>; Returns: string }
       set_jar_archived: {
         Args: { p_archived: boolean; p_jar: string }
@@ -513,6 +639,15 @@ export type Database = {
           photo_count: number
           used_bytes: number
           warning_bytes: number
+        }[]
+      }
+      subscriptions_of: {
+        Args: { p_user: string }
+        Returns: {
+          auth: string
+          endpoint: string
+          p256dh: string
+          subscription_id: string
         }[]
       }
       update_jar: {

@@ -72,5 +72,6 @@ quelqu'un, réactiver ce réglage le temps de sa première connexion.
 ## Nouvelle version
 
 1. Appliquer d'abord les migrations : `npm run db:push`. Le workflow ne le fait jamais.
-2. Monter la version dans `package.json` et compléter `CHANGELOG.md`.
-3. Pousser sur `main`. Les applications installées proposent ensuite « Actualiser ».
+2. Si `supabase/functions/` a changé : `npm run functions:deploy`, sans Docker.
+3. Monter la version dans `package.json` et compléter `CHANGELOG.md`.
+4. Pousser sur `main`. Les applications installées proposent ensuite « Actualiser ».

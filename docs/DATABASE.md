@@ -21,6 +21,9 @@ Le statut n'est pas stocké : il se déduit de `start_at`, `opening_at`, `opened
 
 `storage_cleanup` liste en plus les photos dont le souvenir a été supprimé et qui restent à effacer.
 
+Pour les notifications : `push_subscriptions` (appareils), `notification_preferences` (choix), et dans le
+schéma `private`, `notification_outbox` (file d'attente), `opening_notices` et `push_config` (clés).
+
 ## Écritures
 
 Le navigateur lit les tables selon RLS. Il n'écrit directement que son nom, sa langue et sa progression

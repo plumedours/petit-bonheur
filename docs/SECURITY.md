@@ -42,6 +42,15 @@ que par `authenticated`. Une fonction d'appartenance dédiée évite les politiq
 Chaque photo est redessinée sur l'appareil avant l'envoi. Cela retire toutes ses métadonnées, dont la
 position GPS ; un test automatique le vérifie. L'original n'est jamais envoyé.
 
+## Notifications
+
+- Le message ne contient que le nom du bocal, et il est chiffré jusqu'à l'appareil. Google, Apple, Mozilla
+  ou Microsoft le transportent sans le lire, mais savent qu'un message est envoyé.
+- La fonction `notifications` n'accepte que la session d'une personne connectée ou le secret du
+  planificateur. Elle n'envoie qu'à des services push connus.
+- Les clés d'envoi ne sont lisibles ni par les utilisateurs, ni dans le dépôt.
+- Se déconnecter supprime l'abonnement de l'appareil.
+
 ## Navigateur
 
 - Le message en cours de rédaction est gardé en clair dans le stockage local, puis effacé après le dépôt

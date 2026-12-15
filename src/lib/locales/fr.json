@@ -91,7 +91,8 @@
     "dark": "Sombre",
     "privacyLink": "Confidentialité",
     "deleteAccount": "Supprimer mon compte",
-    "install": "Installer l'application"
+    "install": "Installer l'application",
+    "notifications": "Notifications"
   },
   "privacy": {
     "title": "Confidentialité",
@@ -104,7 +105,9 @@
     "trackingTitle": "Ni publicité, ni suivi",
     "tracking": "L'application ne contient aucun outil de publicité ou de mesure d'audience.",
     "draftTitle": "Sur ton appareil",
-    "draft": "Ta connexion, ton thème et le message que tu n'as pas encore déposé sont gardés dans ce navigateur. Le message est effacé après le dépôt ou quand tu te déconnectes."
+    "draft": "Ta connexion, ton thème et le message que tu n'as pas encore déposé sont gardés dans ce navigateur. Le message est effacé après le dépôt ou quand tu te déconnectes.",
+    "pushTitle": "Notifications",
+    "push": "Si tu les actives, elles passent par Google, Apple, Mozilla ou Microsoft selon ton appareil. Leur contenu est chiffré et ne donne que le nom du bocal."
   },
   "deleteAccount": {
     "title": "Supprimer mon compte",
@@ -155,7 +158,8 @@
     "invalidDate": "La date du souvenir ne peut pas être dans le futur.",
     "photoUnreadable": "« {{name}} » ne peut pas être lue. Essaie une autre photo.",
     "photoHeic": "« {{name}} » est au format HEIC, que ce navigateur ne sait pas lire. Ajoute-la depuis un iPhone, ou convertis-la en JPEG.",
-    "photoTooBig": "« {{name}} » n'a pas pu être assez allégée. Essaie une autre photo."
+    "photoTooBig": "« {{name}} » n'a pas pu être assez allégée. Essaie une autre photo.",
+    "push": "Les notifications n'ont pas pu être activées. Réessaie dans un instant."
   },
   "validation": {
     "email": "Saisis une adresse e-mail valide.",
@@ -459,5 +463,31 @@
       "madeWith": "Créé avec Petit Bonheur",
       "readme": "PETIT BONHEUR\n\nCette archive contient tous les souvenirs d'un bocal ouvert.\n\nalbum.html       Album et diaporama, à ouvrir dans un navigateur, même sans Internet.\n                 Décompresse d'abord toute l'archive : il a besoin du dossier photos.\nsouvenirs.txt    Tous les messages, lisibles partout.\nsouvenirs.json   Les mêmes données, pour un programme ou une importation future.\nphotos           Les photos, nommées par numéro de souvenir et par date.\n\nCes fichiers ne sont pas chiffrés : range-les comme un album de famille.\n"
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "intro": "Un petit signe de temps en temps, sans jamais dévoiler un souvenir.",
+    "enable": "Activer sur cet appareil",
+    "enabling": "Activation…",
+    "disable": "Désactiver sur cet appareil",
+    "on": "Les notifications sont activées sur cet appareil.",
+    "test": "Envoyer un essai",
+    "testSent": "Essai envoyé. Il arrive en quelques secondes.",
+    "testNone": "L'essai n'est pas parti. Désactive puis réactive les notifications, et réessaie.",
+    "unsupported": "Ce navigateur ne permet pas les notifications.",
+    "iosInstall": "Sur iPhone et iPad, ajoute d'abord Petit Bonheur à ton écran d'accueil, puis ouvre-le depuis son icône.",
+    "howToInstall": "Voir comment l'installer",
+    "denied": "Les notifications sont bloquées pour Petit Bonheur. Autorise-les dans les réglages de ton téléphone ou de ton navigateur, puis reviens ici.",
+    "choices": "Ce que tu veux recevoir",
+    "choicesHint": "Ces choix valent pour tous tes appareils.",
+    "weekly": "Un rappel pour écrire",
+    "weeklyHint": "Une fois par semaine, si un bocal est en cours.",
+    "day": "Jour",
+    "hour": "Heure",
+    "opening": "L'ouverture d'un bocal",
+    "openingHint": "Quand sa date est arrivée.",
+    "deposits": "Les nouveaux petits bonheurs",
+    "depositsHint": "Quand quelqu'un d'autre dépose un souvenir. Ni l'auteur ni le contenu ne sont indiqués.",
+    "delay": "Une notification peut arriver avec une dizaine de minutes de décalage."
   }
 }

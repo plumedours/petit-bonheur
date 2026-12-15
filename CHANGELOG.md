@@ -2,6 +2,13 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/), versions sémantiques.
 
+## [0.9.0] - 2026-12-15
+
+### Ajouté
+
+- Notifications push, au choix de chacun : rappel hebdomadaire, ouverture d'un bocal, nouveau dépôt.
+- Bouton d'essai, et désabonnement automatique à la déconnexion.
+
 ## [0.8.0] - 2026-12-15
 
 ### Ajouté

@@ -8,7 +8,7 @@ export function PrivacyPage() {
   return (
     <Screen title={t('privacy.title')} backTo={signedIn ? '/reglages' : '/'}>
       <div className="grid gap-6">
-        {(['sealed', 'admin', 'google', 'draft', 'tracking'] as const).map((topic) => (
+        {(['sealed', 'admin', 'google', 'draft', 'push', 'tracking'] as const).map((topic) => (
           <section key={topic}>
             <h2 className="font-titre text-xl font-semibold">{t(`privacy.${topic}Title`)}</h2>
             <p className="mt-1.5">{t(`privacy.${topic}`)}</p>

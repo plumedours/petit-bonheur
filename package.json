@@ -1,6 +1,6 @@
 {
   "name": "petit-bonheur",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "description": "Bocal à souvenirs et capsule temporelle à partager.",
@@ -20,6 +20,7 @@
     "test:db": "vitest run --project base",
     "db:push": "npx supabase@3.6.0 db push --remote",
     "db:types": "npx supabase@3.6.0 gen types typescript --remote --schema public > src/lib/database.types.ts",
+    "functions:deploy": "npx supabase@3.6.0 functions deploy notifications --no-verify-jwt --use-api",
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
   },

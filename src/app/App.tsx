@@ -26,6 +26,7 @@ import { JarsPage } from '@/features/jars/JarsPage';
 import { NewJarPage } from '@/features/jars/NewJarPage';
 import { DepositPage } from '@/features/memories/DepositPage';
 import { MyDepositsPage } from '@/features/memories/MyDepositsPage';
+import { NotificationsPage } from '@/features/notifications/NotificationsPage';
 import { BrowsePage } from '@/features/opening/BrowsePage';
 import { OpeningPage } from '@/features/opening/OpeningPage';
 import { ReadingPage } from '@/features/opening/ReadingPage';
@@ -82,6 +83,7 @@ export function App() {
                   <Route path="bocaux/:id/modifier" element={<EditJarPage />} />
                   <Route path="bocaux/:id/participants" element={<MembersPage />} />
                   <Route path="reglages" element={<SettingsPage />} />
+                  <Route path="reglages/notifications" element={<NotificationsPage />} />
                   <Route path="reglages/supprimer-mon-compte" element={<DeleteAccountPage />} />
                 </Route>
                 <Route path="nouveau-mot-de-passe" element={<PasswordPage />} />

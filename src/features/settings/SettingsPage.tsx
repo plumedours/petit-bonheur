@@ -14,6 +14,7 @@ import { useSession } from '@/features/auth/authContext';
 import { profileSchema } from '@/features/auth/schemas';
 import { isInstalled } from '@/features/install/installPrompt';
 import { clearAllDrafts } from '@/features/memories/draft';
+import { disablePush, isPushSupported } from '@/features/notifications/push';
 import { useTheme } from '@/hooks/useTheme';
 import { errorKey } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
@@ -27,6 +28,8 @@ export function SettingsPage() {
   const { theme, toggleTheme } = useTheme();
   const signOut = useMutation({
     mutationFn: async () => {
+      // Appareil partagé : la personne suivante ne doit pas recevoir ces notifications.
+      if (isPushSupported()) await disablePush().catch(() => undefined);
       const { error } = await supabase.auth.signOut({ scope: 'local' });
       if (error) throw error;
       clearAllDrafts();
@@ -73,6 +76,7 @@ export function SettingsPage() {
             {hasPassword && (
               <NavRow to="/nouveau-mot-de-passe">{t('settings.changePassword')}</NavRow>
             )}
+            <NavRow to="/reglages/notifications">{t('settings.notifications')}</NavRow>
             {!isInstalled() && <NavRow to="/installer">{t('settings.install')}</NavRow>}
             <NavRow to="/confidentialite">{t('settings.privacyLink')}</NavRow>
             <NavRow to="/reglages/supprimer-mon-compte">{t('settings.deleteAccount')}</NavRow>

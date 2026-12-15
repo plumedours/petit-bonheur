@@ -2,6 +2,7 @@
 -- Ne remplace pas la vérification finale contre le vrai projet (API Storage et Auth réelles).
 create role anon nologin;
 create role authenticated nologin;
+create role service_role nologin bypassrls;
 
 create schema auth;
 grant usage on schema auth to anon, authenticated;
@@ -33,3 +34,16 @@ create publication supabase_realtime;
 -- Pire cas volontaire : tout nouvel objet public serait ouvert à tous par défaut.
 alter default privileges in schema public grant all on tables to anon, authenticated;
 alter default privileges in schema public grant execute on functions to anon, authenticated;
+
+-- Planificateur et requêtes HTTP : on note seulement ce qui est demandé.
+create schema cron;
+create table cron.job (jobname text primary key, schedule text, command text);
+create table cron.job_run_details (end_time timestamptz);
+create function cron.schedule(text, text, text) returns void language sql as $$
+  insert into cron.job values ($1, $2, $3)
+$$;
+create schema net;
+create table net.requests (url text, body jsonb, headers jsonb);
+create function net.http_post(url text, body jsonb, headers jsonb, timeout_milliseconds int) returns void language sql as $$
+  insert into net.requests values (url, body, headers)
+$$;
