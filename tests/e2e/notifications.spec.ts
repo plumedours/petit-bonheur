@@ -67,7 +67,6 @@ test('activer, régler, essayer, puis se désabonner en se déconnectant', async
 });
 
 test('le service worker affiche le message et mène au bon écran', async ({ page, context }) => {
-  await context.grantPermissions(['notifications']);
   const backend = await startBackend();
   const alice = await backend.connect(context, 'Alice');
   const jar = await backend.createJar(alice);
@@ -77,6 +76,7 @@ test('le service worker affiche le message et mène au bon écran', async ({ pag
   await page.evaluate(() => navigator.serviceWorker.ready);
 
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
+  // Le Chromium allégé de GitHub refuse toute notification : seul l'affichage est imité.
   const click = (hash: string) =>
     worker.evaluate(async (target) => {
       // Types propres aux service workers, absents de ceux d'une page.
@@ -84,20 +84,22 @@ test('le service worker affiche le message et mène au bon écran', async ({ pag
         dispatchEvent: (event: Event) => boolean;
         registration: ServiceWorkerRegistration;
         PushEvent: new (type: string, init: { data: string }) => Event;
-        NotificationEvent: new (type: string, init: { notification: Notification }) => Event;
+        ExtendableEvent: new (type: string) => Event;
       };
-      const send = (event: Event) => {
-        scope.dispatchEvent(event);
+      let shown: { title: string; options?: NotificationOptions } | undefined;
+      scope.registration.showNotification = async (title, options) => {
+        shown = { title, options };
       };
-      send(
+      scope.dispatchEvent(
         new scope.PushEvent('push', {
           data: JSON.stringify({ title: 'Titre', body: 'Texte', tag: target, hash: target }),
         }),
       );
-      await new Promise((resolve) => setTimeout(resolve, 300));
-      const [notification] = await scope.registration.getNotifications({ tag: target });
-      send(new scope.NotificationEvent('notificationclick', { notification: notification! }));
-      return { title: notification!.title, body: notification!.body };
+      const notification = { data: shown?.options?.data as unknown, close: () => {} };
+      scope.dispatchEvent(
+        Object.assign(new scope.ExtendableEvent('notificationclick'), { notification }),
+      );
+      return { title: shown?.title, body: shown?.options?.body };
     }, hash);
 
   expect(await click(`#/bocaux/${jar}/deposer`)).toEqual({ title: 'Titre', body: 'Texte' });
