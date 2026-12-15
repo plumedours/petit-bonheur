@@ -20,7 +20,7 @@
 - [ ] 15. PWA (testée dans Chromium, à vérifier sur de vrais téléphones)
 - [x] 16. GitHub et déploiement
 - [ ] 17. Tests complets, dont téléphones réels
-- [ ] 18. Version 1.0.0
+- [x] 18. Version 1.0.0
 - [ ] 19. Maintenance
 
 ## Décisions prises

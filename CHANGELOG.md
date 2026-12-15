@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/), versions sémantiques.
 
+## [1.0.0] - 2026-12-15
+
+### Modifié
+
+- Le bouton Retour du téléphone ramène à l'accueil en une fois, puis quitte l'application.
+
 ## [0.9.0] - 2026-12-15
 
 ### Ajouté

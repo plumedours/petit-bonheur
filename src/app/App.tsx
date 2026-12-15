@@ -33,6 +33,7 @@ import { ReadingPage } from '@/features/opening/ReadingPage';
 import { DeleteAccountPage } from '@/features/settings/DeleteAccountPage';
 import { PrivacyPage } from '@/features/settings/PrivacyPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
+import { BackToHome } from './BackToHome';
 
 /** Écrans réservés aux personnes non connectées. */
 function SignedOutOnly() {
@@ -62,36 +63,38 @@ export function App() {
           <OfflineBanner />
           <AuthProvider>
             <HashRouter>
-              <UpdateBanner />
-              <Routes>
-                <Route element={<SignedOutOnly />}>
-                  <Route index element={<WelcomePage />} />
-                  <Route path="connexion" element={<SignInPage />} />
-                  <Route path="mot-de-passe-oublie" element={<ForgotPasswordPage />} />
-                </Route>
-                <Route element={<RequireAuth />}>
-                  <Route path="accueil" element={<HomePage />} />
-                  <Route path="bocaux" element={<JarsPage />} />
-                  <Route path="bocaux/nouveau" element={<NewJarPage />} />
-                  <Route path="bocaux/:id" element={<JarPage />} />
-                  <Route path="bocaux/:id/deposer" element={<DepositPage />} />
-                  <Route path="bocaux/:id/ouvrir" element={<OpeningPage />} />
-                  <Route path="bocaux/:id/lire" element={<ReadingPage />} />
-                  <Route path="bocaux/:id/souvenirs" element={<BrowsePage />} />
-                  <Route path="bocaux/:id/exporter" element={<ExportPage />} />
-                  <Route path="bocaux/:id/mes-depots" element={<MyDepositsPage />} />
-                  <Route path="bocaux/:id/modifier" element={<EditJarPage />} />
-                  <Route path="bocaux/:id/participants" element={<MembersPage />} />
-                  <Route path="reglages" element={<SettingsPage />} />
-                  <Route path="reglages/notifications" element={<NotificationsPage />} />
-                  <Route path="reglages/supprimer-mon-compte" element={<DeleteAccountPage />} />
-                </Route>
-                <Route path="nouveau-mot-de-passe" element={<PasswordPage />} />
-                <Route path="invitation/:token" element={<InvitationPage />} />
-                <Route path="installer" element={<InstallPage />} />
-                <Route path="confidentialite" element={<PrivacyPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
+              <BackToHome>
+                <UpdateBanner />
+                <Routes>
+                  <Route element={<SignedOutOnly />}>
+                    <Route index element={<WelcomePage />} />
+                    <Route path="connexion" element={<SignInPage />} />
+                    <Route path="mot-de-passe-oublie" element={<ForgotPasswordPage />} />
+                  </Route>
+                  <Route element={<RequireAuth />}>
+                    <Route path="accueil" element={<HomePage />} />
+                    <Route path="bocaux" element={<JarsPage />} />
+                    <Route path="bocaux/nouveau" element={<NewJarPage />} />
+                    <Route path="bocaux/:id" element={<JarPage />} />
+                    <Route path="bocaux/:id/deposer" element={<DepositPage />} />
+                    <Route path="bocaux/:id/ouvrir" element={<OpeningPage />} />
+                    <Route path="bocaux/:id/lire" element={<ReadingPage />} />
+                    <Route path="bocaux/:id/souvenirs" element={<BrowsePage />} />
+                    <Route path="bocaux/:id/exporter" element={<ExportPage />} />
+                    <Route path="bocaux/:id/mes-depots" element={<MyDepositsPage />} />
+                    <Route path="bocaux/:id/modifier" element={<EditJarPage />} />
+                    <Route path="bocaux/:id/participants" element={<MembersPage />} />
+                    <Route path="reglages" element={<SettingsPage />} />
+                    <Route path="reglages/notifications" element={<NotificationsPage />} />
+                    <Route path="reglages/supprimer-mon-compte" element={<DeleteAccountPage />} />
+                  </Route>
+                  <Route path="nouveau-mot-de-passe" element={<PasswordPage />} />
+                  <Route path="invitation/:token" element={<InvitationPage />} />
+                  <Route path="installer" element={<InstallPage />} />
+                  <Route path="confidentialite" element={<PrivacyPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </BackToHome>
             </HashRouter>
           </AuthProvider>
         </MotionConfig>

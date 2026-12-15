@@ -77,3 +77,20 @@ Seuils de stockage : table `app_settings`, modifiable depuis le tableau de bord 
 `npm run test:db` applique les migrations à un PostgreSQL en WebAssembly, sans Docker, et vérifie les
 accès de A, B et C. Les schémas `auth` et `storage` y sont imités : l'API Storage et l'authentification
 réelles restent à vérifier sur le projet Supabase.
+
+## Vider les données de test
+
+Efface **tous** les bocaux, sans retour possible. Les comptes, leurs droits et les notifications restent.
+
+1. Storage > `memory-photos` : tout sélectionner et supprimer. Le SQL ne peut pas effacer les fichiers.
+2. SQL Editor : le reste (souvenirs, participants, invitations) part avec les bocaux.
+
+```sql
+delete from public.jars;
+delete from public.storage_cleanup;
+```
+
+3. Authentication > Users : supprimer seulement les comptes de test.
+
+Un compte supprimé puis recréé ne peut plus créer de bocal. Pour lui rendre ce droit : table `profiles`,
+colonne `can_create_jars`.

@@ -74,3 +74,9 @@ Les tests unitaires sont à côté du fichier testé. Ceux de la base sont dans 
 ## Dépendances à venir
 
 Aucune prévue pour la version 1.0.
+
+## Bouton Retour
+
+`src/app/BackToHome.tsx` garde au plus un écran au-dessus de l'accueil dans l'historique. Il s'appuie sur
+`UNSAFE_NavigationContext` de React Router : `tests/e2e/navigation.spec.ts` est à surveiller lors d'une
+mise à jour de cette bibliothèque.
