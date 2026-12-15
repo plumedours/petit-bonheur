@@ -16,6 +16,9 @@ export function HomePage() {
   useBackgroundCleanup();
   const [featured] = sortByPriority(jars.data ?? []);
 
+  const action =
+    featured?.status === 'filling' ? 'deposer' : featured?.status === 'ready' ? 'ouvrir' : null;
+
   return (
     <div className="mx-auto min-h-dvh max-w-md px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
       <header className="flex items-center justify-between gap-3">
@@ -37,16 +40,14 @@ export function HomePage() {
           <>
             <JarSummary jar={featured} />
             <div className="mt-8 grid gap-3">
-              {featured.status === 'filling' && (
-                <Link to={`/bocaux/${featured.id}/deposer`} className={buttonStyles.primary}>
-                  {t('home.deposit')}
+              {action && (
+                <Link to={`/bocaux/${featured.id}/${action}`} className={buttonStyles.primary}>
+                  {t(action === 'deposer' ? 'home.deposit' : 'jars.open')}
                 </Link>
               )}
               <Link
                 to={`/bocaux/${featured.id}`}
-                className={
-                  featured.status === 'filling' ? buttonStyles.secondary : buttonStyles.primary
-                }
+                className={action ? buttonStyles.secondary : buttonStyles.primary}
               >
                 {t('home.seeJar')}
               </Link>

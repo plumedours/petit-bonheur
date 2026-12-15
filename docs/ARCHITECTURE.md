@@ -34,6 +34,10 @@ Il n'y a pas de serveur applicatif. Le code du navigateur est public et modifiab
 - **Photos** : réduites avec les API du navigateur, sans bibliothèque. Safari ne crée pas de WebP : le
   JPEG prend le relais. HEIC : lu par Safari seulement. Ailleurs, un message propose le JPEG ; un
   décodeur pèserait plus d'un mégaoctet pour un cas rare.
+- **Lecture des photos** : téléchargement authentifié avec `no-store`, gardé en mémoire quelques minutes.
+  Aucune URL signée n'est créée, donc aucune ne peut fuiter.
+- **Ordre au hasard** : calculé à partir de la personne et du bocal, donc stable d'une visite à l'autre.
+  La progression (`memory_reads`) suffit à reprendre la lecture.
 - **Temps réel** : l'application écoute `jar_stats` et recharge ses bocaux. Elle les recharge aussi au
   retour au premier plan et à la reconnexion.
 - **Tests de parcours** : `tests/e2e/backend.ts` imite l'API Supabase au-dessus des vraies migrations.

@@ -25,6 +25,8 @@ import { JarsPage } from '@/features/jars/JarsPage';
 import { NewJarPage } from '@/features/jars/NewJarPage';
 import { DepositPage } from '@/features/memories/DepositPage';
 import { MyDepositsPage } from '@/features/memories/MyDepositsPage';
+import { OpeningPage } from '@/features/opening/OpeningPage';
+import { ReadingPage } from '@/features/opening/ReadingPage';
 import { DeleteAccountPage } from '@/features/settings/DeleteAccountPage';
 import { PrivacyPage } from '@/features/settings/PrivacyPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
@@ -70,6 +72,8 @@ export function App() {
                   <Route path="bocaux/nouveau" element={<NewJarPage />} />
                   <Route path="bocaux/:id" element={<JarPage />} />
                   <Route path="bocaux/:id/deposer" element={<DepositPage />} />
+                  <Route path="bocaux/:id/ouvrir" element={<OpeningPage />} />
+                  <Route path="bocaux/:id/lire" element={<ReadingPage />} />
                   <Route path="bocaux/:id/mes-depots" element={<MyDepositsPage />} />
                   <Route path="bocaux/:id/modifier" element={<EditJarPage />} />
                   <Route path="bocaux/:id/participants" element={<MembersPage />} />

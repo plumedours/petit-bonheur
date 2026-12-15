@@ -16,7 +16,7 @@ GitHub. `src/lib/env.ts` les refuse, mais la vraie protection est de ne jamais l
 
 - Lecture d'un souvenir ou d'une photo : être membre **et** `now() >= opening_at`, côté PostgreSQL.
 - Le propriétaire et l'auteur n'ont aucun accès anticipé.
-- Bucket privé ; URL signées courtes, générées après l'ouverture seulement.
+- Bucket privé. Photos téléchargées par un utilisateur connecté et autorisé ; aucune URL signée.
 - Les compteurs passent par `jar_stats`. Realtime ne diffuse jamais la table `memories`.
 
 ## Fonctions privilégiées

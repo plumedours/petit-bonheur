@@ -10,15 +10,15 @@
 - [x] 5. Authentification (connexion Google vérifiée en réel ; e-mail et suppression de compte à vérifier)
 - [x] 6. Bocaux
 - [x] 7. Invitations
-- [ ] 8. Dépôt d'un souvenir (écrit et testé localement, à vérifier en réel)
-- [ ] 9. Photos et quotas (écrit et testé localement, à vérifier en réel)
+- [x] 8. Dépôt d'un souvenir
+- [x] 9. Photos et quotas
 - [ ] 10. Synchronisation (écrit et testé localement, à vérifier en réel)
 - [ ] 11. Direction artistique (commencée : tokens, logo, bocal)
 - [ ] 12. Écrans (commencée : accueil, sans connexion)
-- [ ] 13. Ouverture
+- [ ] 13. Ouverture (écrite et testée localement, à vérifier en réel)
 - [ ] 14. Archives, exports, sauvegardes
 - [ ] 15. PWA (testée dans Chromium, à vérifier sur de vrais téléphones)
-- [ ] 16. GitHub et déploiement (workflow prêt, dépôt à créer)
+- [x] 16. GitHub et déploiement
 - [ ] 17. Tests complets, dont téléphones réels
 - [ ] 18. Version 1.0.0
 - [ ] 19. Maintenance

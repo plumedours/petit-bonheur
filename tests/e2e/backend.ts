@@ -18,6 +18,18 @@ const QUERIES: Record<string, (url: URL) => [string, unknown[]]> = {
      from jars j order by opening_at`,
     [],
   ],
+  memories: (url) => [
+    `select m.id, m.content, m.paper_color, m.memory_date::text, m.created_at, m.author_id,
+       (select jsonb_build_object('display_name', p.display_name) from profiles p where p.id = m.author_id) as profiles,
+       (select coalesce(jsonb_agg(to_jsonb(a)), '[]') from memory_attachments a where a.memory_id = m.id) as memory_attachments
+     from memories m where jar_id = $1 order by id limit $2 offset $3`,
+    [
+      url.searchParams.get('jar_id')!.slice(3),
+      Number(url.searchParams.get('limit')),
+      Number(url.searchParams.get('offset') ?? 0),
+    ],
+  ],
+  memory_reads: () => [`select memory_id from memory_reads order by memory_id`, []],
   jar_members: (url) => [
     `select user_id, role, joined_at,
        (select jsonb_build_object('display_name', p.display_name) from profiles p where p.id = m.user_id) as profiles
@@ -121,6 +133,18 @@ export async function startBackend() {
             return json(removed);
           }
           const path = url.pathname.split('/memory-photos/')[1]!;
+          if (request.method() === 'GET') {
+            const [object] = await t.as<{ metadata: { mimetype: string } }>(
+              id,
+              `select metadata from storage.objects where name = $1`,
+              [path],
+            );
+            if (!object) return json({ message: 'Object not found' }, 400);
+            return route.fulfill({
+              headers: { ...CORS, 'content-type': object.metadata.mimetype },
+              body: files.get(path)!,
+            });
+          }
           const { bytes, mime } = readUpload(
             request.postDataBuffer()!,
             request.headers()['content-type'] ?? '',
@@ -135,6 +159,11 @@ export async function startBackend() {
           const result = await callRpc(t, id, fn!, args);
           if (failure === 'after') return route.abort();
           return result.rows ? reply(result.rows) : json(result.value);
+        }
+        if (resource === 'memory_reads' && request.method() === 'POST') {
+          const { memory_id } = request.postDataJSON() as { memory_id: string };
+          await t.as(id, `insert into memory_reads (memory_id) values ($1)`, [memory_id]);
+          return json(null, 201);
         }
         const query = QUERIES[resource!];
         if (!query) return json({ message: `Non simulé : ${url.pathname}` }, 500);

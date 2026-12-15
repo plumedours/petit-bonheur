@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/), versions sémantiques.
 
+## [0.7.0] - 2026-12-15
+
+### Ajouté
+
+- Ouverture animée du bocal, une fois la date atteinte, pour chaque participant.
+- Lecture dans l'ordre ou au hasard, reprise où l'on s'est arrêté, photos en plein écran.
+- Lecture à plusieurs sur un téléphone : texte en grand, auteur à deviner, écran allumé.
+- Archivage d'un bocal ouvert.
+
 ## [0.6.0] - 2026-12-15
 
 ### Ajouté

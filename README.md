@@ -5,8 +5,8 @@ _Les petits moments font les grands souvenirs._
 Un bocal à souvenirs à remplir à plusieurs, en couple, en famille ou entre amis. Chacun y dépose
 des petits mots et des photos. Tout reste scellé jusqu'à la date d'ouverture, puis se découvre ensemble.
 
-> **En construction (0.6.0).** On peut créer un bocal, inviter et déposer des souvenirs
-> avec photos. L'écran d'ouverture et les archives restent à faire. Voir la [feuille de route](docs/ROADMAP.md).
+> **En construction (0.7.0).** On peut créer un bocal, inviter, déposer des souvenirs
+> avec photos, puis l'ouvrir. La recherche, les exports et la sauvegarde restent à faire. Voir la [feuille de route](docs/ROADMAP.md).
 
 ## Démarrer
 

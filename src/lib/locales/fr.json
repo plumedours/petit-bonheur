@@ -190,7 +190,6 @@
     "openedOn": "Ouvert depuis le {{date}}",
     "startsOn": "À remplir à partir du {{date}}",
     "ready": "La date est arrivée.",
-    "readyHint": "L'écran d'ouverture arrive dans une prochaine étape.",
     "sealed": "Personne ne peut lire les souvenirs avant l'ouverture.",
     "days_one": "Encore {{count}} jour",
     "days_other": "Encore {{count}} jours",
@@ -205,7 +204,12 @@
     "duplicate": "Créer le bocal suivant",
     "notFound": "Ce bocal n'existe pas, ou tu n'en fais pas partie.",
     "deposit": "Déposer un petit bonheur",
-    "myDeposits": "Mes dépôts"
+    "myDeposits": "Mes dépôts",
+    "open": "Ouvrir notre bocal",
+    "discover": "Découvrir les souvenirs",
+    "continue": "Continuer la découverte",
+    "progress": "{{read}} sur {{total}} découverts",
+    "readAgain": "Relire les souvenirs"
   },
   "jarForm": {
     "titleNew": "Créer un bocal",
@@ -239,7 +243,10 @@
     "save": "Enregistrer",
     "delete": "Supprimer ce bocal",
     "deleteConfirm": "Supprimer définitivement ce bocal et ce qu'il contient ?",
-    "deleteYes": "Oui, supprimer"
+    "deleteYes": "Oui, supprimer",
+    "archive": "Archiver ce bocal",
+    "unarchive": "Sortir des archives",
+    "archiveHint": "Un bocal archivé reste lisible par tous ses participants."
   },
   "members": {
     "title": "Participants",
@@ -373,5 +380,33 @@
     "title": "Une nouvelle version est prête.",
     "now": "Actualiser",
     "later": "Plus tard"
+  },
+  "opening": {
+    "ready": "C'est le moment. Installez-vous bien.",
+    "open": "Ouvrir notre bocal",
+    "opened": "Votre bocal est ouvert !",
+    "empty": "Ce bocal est resté vide.",
+    "chronological": "Lire dans l'ordre",
+    "random": "Piocher au hasard",
+    "together": "Lire ensemble sur ce téléphone",
+    "togetherHint": "En grand, l'écran reste allumé et l'auteur se devine avant d'être dévoilé."
+  },
+  "reading": {
+    "position": "{{current}} sur {{total}}",
+    "memoryOf": "Souvenir du {{date}}",
+    "next": "Souvenir suivant",
+    "previous": "Souvenir précédent",
+    "finish": "Terminer",
+    "whoWrote": "Qui a écrit ça ?",
+    "end": "C'était le dernier petit bonheur.",
+    "endHint": "Ils restent tous ici, à relire quand vous voulez.",
+    "backToJar": "Revenir au bocal",
+    "restart": "Recommencer du début",
+    "openPhoto": "Agrandir la photo {{number}}",
+    "photo": "Photo {{number}} sur {{total}}",
+    "closePhoto": "Fermer la photo",
+    "previousPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante",
+    "photoFailed": "Photo non chargée. Réessayer"
   }
 }

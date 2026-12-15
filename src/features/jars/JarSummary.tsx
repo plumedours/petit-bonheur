@@ -38,7 +38,6 @@ export function JarSummary({ jar }: { jar: Jar }) {
       ) : jar.status === 'ready' ? (
         <>
           <p className="mt-1 text-lg font-semibold text-sauge-fort">{t('jars.ready')}</p>
-          <p className="mt-1 text-balance text-doux">{t('jars.readyHint')}</p>
         </>
       ) : (
         <p className="mt-1 text-balance text-doux">{t('jars.openedOn', { date })}</p>

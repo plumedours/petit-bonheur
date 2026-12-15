@@ -85,6 +85,17 @@ export function useSaveJar(mode: 'create' | 'update') {
   });
 }
 
+export function useArchiveJar() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, archived }: { id: string; archived: boolean }) => {
+      const { error } = await supabase.rpc('set_jar_archived', { p_jar: id, p_archived: archived });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['jars'] }),
+  });
+}
+
 /** onDeleted quitte l'écran avant l'actualisation, qui ferait disparaître le bocal affiché. */
 export function useDeleteJar(onDeleted: () => void) {
   const queryClient = useQueryClient();

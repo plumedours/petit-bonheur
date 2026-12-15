@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ImagePlus, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BlobImage } from '@/components/ui/BlobImage';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { compressPhoto, PhotoError } from '@/lib/compressPhoto';
@@ -65,7 +66,11 @@ export function PhotoPicker({
               key={photo.id}
               className="overflow-hidden rounded-xl border border-bordure bg-surface"
             >
-              <Thumbnail blob={photo.blob} label={t('deposit.photo', { number: index + 1 })} />
+              <BlobImage
+                blob={photo.blob}
+                alt={t('deposit.photo', { number: index + 1 })}
+                className="aspect-square w-full object-cover"
+              />
               <div className="flex justify-between">
                 <IconButton
                   label={t('deposit.movePhotoBack', { number: index + 1 })}
@@ -136,14 +141,4 @@ function IconButton({ label, ...props }: React.ComponentProps<'button'> & { labe
       {...props}
     />
   );
-}
-
-function Thumbnail({ blob, label }: { blob: Blob; label: string }) {
-  const image = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    const url = URL.createObjectURL(blob);
-    if (image.current) image.current.src = url;
-    return () => URL.revokeObjectURL(url);
-  }, [blob]);
-  return <img ref={image} alt={label} className="aspect-square w-full object-cover" />;
 }
